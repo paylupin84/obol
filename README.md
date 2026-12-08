@@ -18,6 +18,13 @@ Path of Exile 2 **시세 · 보관함 · 제작 · 빌드 비교** 도구입니�
 
 직접 받기: [Obol.exe](https://github.com/paylupin84/obol/releases/latest/download/Obol.exe) · [최신 버전 페이지](https://github.com/paylupin84/obol/releases/latest)
 
+## 모바일 버전
+
+폰 브라우저에서 바로 쓰는 **오볼 폰**: https://paylupin84.github.io/obol/phone/ (설치 필요 없음, 한국어 화면, 홈 화면에 추가하면 앱처럼 열립니다).
+- 시세: poe.ninja 화폐류 가격 1~9위와 검색(그림 포함). 시세는 만든 시각 기준이라 시간이 지나면 낡을 수 있고, 화면에 '몇 시간 전 기준'이 표시됩니다.
+- 캐릭터 보기: poe.ninja 캐릭터 화면의 "Path of Building 가져오기 코드"를 복사해 붙여넣으면 장비·스킬·스탯을 한글 위주로 보여 줍니다(폰 안에서 풀며 서버로 보내지 않습니다).
+- 비공식 팬 도구이며 GGG·카카오게임즈와 무관합니다. 이름·옵션·그림 목록은 poe2db.tw(CC BY-NC-SA 3.0)와 거래소 한글 문구를 씁니다. 한글 이름은 자동 수집이라 틀릴 수 있습니다.
+
 ## 할 수 있는 것
 
 | 단축키 | 기능 |

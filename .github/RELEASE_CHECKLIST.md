@@ -13,7 +13,7 @@
 ```bash
 # v0.9.8 에서 한 번 받아 두고, 새 태그에 그대로 올린다
 gh release download v0.9.8 -R paylupin84/obol -p pobcalc_pack.zip --clobber -D /tmp
-gh release upload v0.9.16 /tmp/pobcalc_pack.zip -R paylupin84/obol
+gh release upload v0.9.17 /tmp/pobcalc_pack.zip -R paylupin84/obol
 ```
 
 ## 2. 다운로드 주소 확인

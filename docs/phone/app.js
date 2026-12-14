@@ -33,7 +33,7 @@ let priceInfo = null;
 const cache = {};
 async function load(name) {
   if (!cache[name]) {
-    const r = await fetch(`data/${name}.json`);
+    const r = await fetch(`data/${name}.json`, { cache: "no-cache" });
     if (!r.ok) throw new Error(name);
     cache[name] = await r.json();
   }
@@ -264,3 +264,29 @@ const AD_SLOT = true;                                  // 광고 자리(지금�
 $("#ad").hidden = !AD_SLOT;
 const first = new URLSearchParams(location.search).get("tab");     // ?tab=ninja 로 바로 열기(시험용). 없으면 시세
 openTab(first === "ninja" || TABS[first] ? first : "price");
+
+// ---- 업데이트 버튼: 최신 화면(app.js 등)과 시세를 다시 받는다. 새 버전·새 시세가 있으면 버튼이 금색으로 바뀐다 ----
+const APP_V = "obolphone-v28";                          // sw.js 의 V 와 같게 둔다(화면을 바꿀 때 둘 다 올린다)
+const updBtn = $("#upd");
+async function checkNew() {                             // 서버의 sw.js 버전·시세 시각을 지금 화면과 비교
+  try {
+    const [s, p] = await Promise.all([fetch("sw.js", { cache: "no-store" }).then(r => r.text()),
+                                      fetch("data/prices.json", { cache: "no-store" }).then(r => r.json())]);
+    const v = (s.match(/const V = "([^"]+)"/) || [])[1];
+    const newApp = v && v !== APP_V, newPrice = priceInfo && p.t > priceInfo.t;
+    if (newApp || newPrice) { updBtn.classList.add("new"); updBtn.textContent = newApp ? "⬆ 새 버전 · 업데이트" : "⬆ 새 시세 · 업데이트"; }
+  } catch (e) { /* 오프라인이면 조용히 넘어간다 */ }
+}
+updBtn.addEventListener("click", async () => {
+  if (!navigator.onLine) { updBtn.textContent = "오프라인 — 연결 후 다시"; return; }
+  updBtn.disabled = true; updBtn.textContent = "업데이트 중…";
+  try {                                                 // 브라우저 임시 저장본(10분 보관)을 먼저 새로 받아 둔다
+    await Promise.all(["./", "index.html", "styles.css", "app.js", "pobview.js", "sw.js", "data/prices.json"].map(u => fetch(u, { cache: "reload" }).catch(() => {})));
+  } catch (e) {}
+  try {
+    if ("serviceWorker" in navigator) for (const reg of await navigator.serviceWorker.getRegistrations()) await reg.unregister();
+    if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
+  } catch (e) { /* 지우지 못해도 아래에서 새로 받는다 */ }
+  location.replace(location.pathname + "?u=" + Date.now() + (location.search.includes("tab=ninja") ? "&tab=ninja" : ""));
+});
+setTimeout(checkNew, 2500);

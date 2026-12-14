@@ -6,7 +6,10 @@ html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,
 body{max-width:720px;margin:0 auto;padding:0 14px calc(84px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
 header{display:flex;align-items:baseline;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 2px 4px}
 h1{margin:0;font-size:22px;letter-spacing:.02em;color:var(--ac2)}
-.net{font-size:12px;color:var(--warn)}
+.net{font-size:12px;color:var(--warn);margin-left:auto;margin-right:10px}
+.upd{min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--dim);font:inherit;font-size:13px}
+.upd.new{background:var(--ac2);border-color:var(--ac2);color:#14110d;font-weight:700}
+.upd:disabled{opacity:.6}
 .bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0 6px;display:flex;gap:8px;flex-wrap:wrap}
 .bar input,.bar select{min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;font-size:16px}
 .bar input{flex:1 1 100%}
